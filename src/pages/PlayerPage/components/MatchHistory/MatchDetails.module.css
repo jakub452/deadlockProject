@@ -1,80 +1,172 @@
-.matchDetails{
-    width: 880px;
-
-    background-color: var(--ls-surface);
+.matchDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  background-color: var(--ls-bg-header);
+  border: 1px solid var(--ls-border);
+  border-top: none;
+  font-size: 0.8rem;
 }
 
-.icon{
-    width: 30px;
+.team0,
+.team1 {
+  background-color: var(--ls-surface);
+  border: 1px solid var(--ls-border);
 }
 
-.matchPerson{
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    padding: 5px;
-}
-.player{
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    cursor: pointer;
-}
-.iconContainer{
-    background-color: var(--ls-bg);
-    padding: 3px;
-    
+.team0 {
+  border-left: 3px solid var(--ls-team-amber);
 }
 
-.playerInfo{
-    width: 170px;
-}
-.playerName{
-    font-weight: bold;
-    font-size: 0.9rem;
-}
-.playerHero{
-    font-size: 0.8rem;
-}
-.kda{
-    width: 80px;
-}
-.kdaTitle{
-    font-size: 0.9rem;
-    font-weight: bold;
-}
-.kdaSub{
-    font-size: 0.8rem;
-}
-.souls{
-    display: flex;
-    align-items: center;
-    width: 70px;
-    gap: 3px;
-}
-.soulsIcon{
-    width: 10px;
+.team1 {
+  border-left: 3px solid var(--ls-team-sapphire);
 }
 
-.performance{
-    width: 50px;
-}
-.items{
-    background-color: var(--ls-bg);
-    display: flex;
-    flex-wrap: wrap;
-    width: 150px;
-}
-.itemIcon{
-    width: 25px;
+.matchPerson {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 76px 64px 56px auto 64px;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
 }
 
-.damage{
-    width: 70px;
+.matchPerson + .matchPerson {
+  border-top: 1px solid var(--ls-border);
 }
-.team0{
-    border: 1px solid var(--ls-team-amber);
+
+.matchPerson:hover {
+  background-color: var(--ls-surface-2);
 }
-.team1{
-    border: 1px solid var(--ls-team-sapphire);
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.player:hover .playerName {
+  color: var(--ls-accent-hover);
+}
+
+.iconContainer {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  background-color: var(--ls-surface-3);
+  border: 1px solid var(--ls-border);
+}
+
+.icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.playerInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.playerName {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ls-text);
+  transition: color 120ms ease;
+}
+
+.playerHero {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.75rem;
+  color: var(--ls-text-subtle);
+}
+
+.kda {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-weight: 600;
+  color: var(--ls-text);
+}
+
+.kdaTitle {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.kdaSub {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--ls-text-subtle);
+}
+
+.souls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ls-text-muted);
+}
+
+.soulsIcon {
+  flex: none;
+  width: 11px;
+}
+
+.performance {
+  color: var(--ls-text-muted);
+}
+
+.items {
+  display: grid;
+  grid-template-columns: repeat(6, 20px);
+  gap: 2px;
+  padding: 2px;
+  background-color: var(--ls-bg);
+  border: 1px solid var(--ls-border);
+}
+
+.itemIcon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  background-color: var(--ls-surface-2);
+}
+
+.damage {
+  font-weight: 600;
+  text-align: right;
+  color: var(--ls-text);
+}
+
+@container (max-width: 760px) {
+  .matchPerson {
+    grid-template-columns: minmax(0, 1fr) 72px 60px 60px;
+  }
+
+  .items,
+  .performance {
+    display: none;
+  }
+}
+
+@container (max-width: 480px) {
+  .matchPerson {
+    grid-template-columns: minmax(0, 1fr) 68px 56px;
+  }
+
+  .souls {
+    display: none;
+  }
 }

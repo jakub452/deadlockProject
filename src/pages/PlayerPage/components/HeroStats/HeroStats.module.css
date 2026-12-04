@@ -1,15 +1,28 @@
-.HeroStatsCard{
-    font-size: 0.9rem;
-    font-variant-numeric: tabular-nums;
-    border: 1px solid var(--ls-border);
+.HeroStatsCard {
+  --hero-cols: 40px 44px 38px 30px;
+  background-color: var(--ls-surface);
+  border: 1px solid var(--ls-border);
+  font-size: 0.85rem;
 }
-.HeroStatsCardTitle{
-    padding: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+
+.HeroStatsCardTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background-color: var(--ls-surface-2);
+  border-bottom: 1px solid var(--ls-border);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ls-text-subtle);
 }
-.right{
-    display: flex;
-    gap: 5px;
+
+.right {
+  display: grid;
+  grid-template-columns: var(--hero-cols);
+  gap: 4px;
+  text-align: center;
 }

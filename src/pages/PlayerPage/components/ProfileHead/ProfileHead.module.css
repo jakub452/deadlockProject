@@ -1,64 +1,89 @@
-.container{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-width: 1200px;
-    width: 100%;
-}
-.left{
-    display: flex;
-    align-items: center;
-    justify-content: start;
-    padding: 20px;
-    height: 100px;
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 24px;
 }
 
-.right{
-    height: 100px;
-    padding: 20px;
-    width: 100px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    font-weight: bold;
-    font-size: 1.3rem;
-
+.left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
 }
 
-.avatar{
-    max-width: 100px;
-    width: 100%;
-    border: 1px solid var(--ls-accent);
-    border-radius: 4px;
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
 }
 
-.profileText{
-    height: 100px;
-    display: flex;
-    align-items: start;
-    justify-content: start;
-    flex-direction: column;
-    margin-left: 10px;
-    gap: 5px;
-}
-.profileName{
-    font-size: 2rem;
-    color: var(--ls-text);
+.avatar {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  background-color: var(--ls-surface-2);
+  border: 1px solid var(--ls-border-strong);
+  outline: 1px solid var(--ls-accent);
+  outline-offset: 3px;
 }
 
-.profileId{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 0.9rem;
-    color: var(--ls-text-muted);
-    gap: 10px;
+.profileText {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
 }
 
+.profileName {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: var(--ls-text);
+  overflow-wrap: anywhere;
+}
 
+.profileId {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ls-text-subtle);
+}
 
+.profileId a {
+  display: inline-flex;
+  color: var(--ls-text-muted);
+  transition: color 120ms ease;
+}
 
+.profileId a:hover {
+  color: var(--ls-accent-hover);
+}
 
+.profileId a:focus-visible {
+  outline: 2px solid var(--ls-focus);
+  outline-offset: 2px;
+}
 
+@media (max-width: 600px) {
+  .container {
+    padding: 16px;
+  }
+
+  .left {
+    gap: 14px;
+  }
+
+  .avatar {
+    width: 64px;
+    height: 64px;
+  }
+}

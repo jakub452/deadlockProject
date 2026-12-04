@@ -1,24 +1,54 @@
-.container{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 4px;
-    background-color: var(--ls-surface);
-    border: 1px solid var(--ls-border);
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  transition: background-color 120ms ease;
 }
-.left{
-    display: flex;
-    align-items: center;
-    gap: 5px;
+
+.container + .container {
+  border-top: 1px solid var(--ls-border);
 }
-.right{
-    display: grid;
-    text-align: center;
-    grid-template-columns: 35px 35px 35px 15px;
-    gap: 5px;
+
+.container:hover {
+  background-color: var(--ls-surface-2);
 }
-.heroIcon{
-    height: 30px;
-    border-radius: 4px;
-    background-color: var(--ls-bg);
+
+.left {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 600;
+  color: var(--ls-text);
+}
+
+.left p {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.right {
+  display: grid;
+  grid-template-columns: var(--hero-cols, 40px 44px 38px 30px);
+  gap: 4px;
+  text-align: center;
+  color: var(--ls-text-muted);
+}
+
+.right p:nth-child(2) {
+  font-weight: 600;
+  color: var(--ls-text);
+}
+
+.heroIcon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  object-position: top;
+  background-color: var(--ls-surface-3);
 }

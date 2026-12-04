@@ -109,8 +109,8 @@ export function createPlayer({ steam, rank, heroStats, games: { matchHistory, ga
                 played: mate.matches_played,
                 wins: mate.wins,
                 winratio: `${((mate.wins / mate.matches_played) * 100).toFixed(0)}%`,
-                profileURL: profile.profileurl,
-                profileID: profile.account_id,
+                profileURL: profile?.profileurl,
+                profileID: profile?.account_id,
             }
         })
     }

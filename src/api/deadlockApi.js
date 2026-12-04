@@ -55,7 +55,7 @@ async function fetchGames(id) {
     if (!matchHistoryRes.ok) throw new Error(`Game history error: ${matchHistoryRes.status}`)
     const matchHistory = await matchHistoryRes.json()
 
-    const gameIds = matchHistory.slice(0, 10).map(g => g.match_id).join(",")
+    const gameIds = matchHistory.slice(0, 20).map(g => g.match_id).join(",")
 
     const params = new URLSearchParams({
         include_info: true,

@@ -1,35 +1,82 @@
-.container{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 4px;
-    background-color: var(--ls-surface);
-    border: 1px solid var(--ls-border);
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  transition: background-color 120ms ease;
+}
 
+.container + .container {
+  border-top: 1px solid var(--ls-border);
 }
-.left{
-    display: flex;
-    align-items: center;
-    gap: 5px;
+
+.container:hover {
+  background-color: var(--ls-surface-2);
 }
-.right{
-    display: grid;
-    text-align: center;
-    grid-template-columns: 35px 35px 35px;
-    gap: 5px;
+
+.left {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
 }
-.profileIcon{
-    height: 30px;
-    border-radius: 4px;
-    background-color: var(--ls-bg);
+
+.right {
+  display: grid;
+  grid-template-columns: var(--mate-cols, 40px 36px 52px);
+  gap: 4px;
+  text-align: center;
+  color: var(--ls-text-muted);
 }
-.profileButton{
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    background-color: transparent;
-    outline: none;
-    border: none;
-    color: var(--ls-text-text);
-    cursor: pointer;
+
+.right p:last-child {
+  font-weight: 600;
+  color: var(--ls-text);
+}
+
+.profileIcon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  background-color: var(--ls-surface-3);
+}
+
+.profileButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ls-text);
+  cursor: pointer;
+  transition: color 120ms ease;
+}
+
+.profileButton p {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.profileButton svg {
+  margin-left: 4px;
+  vertical-align: -1px;
+  color: var(--ls-text-subtle);
+}
+
+.profileButton:hover {
+  color: var(--ls-accent-hover);
+}
+
+.profileButton:focus-visible {
+  outline: 2px solid var(--ls-focus);
+  outline-offset: 2px;
 }

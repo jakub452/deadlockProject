@@ -1,25 +1,48 @@
-.rankCard{
-    display: flex;
-    align-items: center;
-    border: 1px solid var(--ls-border);
-    background: var(--ls-surface);
-    gap: 20px;
-    margin-bottom: 16px;
+.rankCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background-color: var(--ls-surface);
+  border: 1px solid var(--ls-border);
 }
-.rankIcon{
-    width: 120px;
+
+.rankIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  background-color: var(--ls-surface-2);
+  border: 1px solid var(--ls-border);
 }
-.icon{
-    width: 120px;
-    padding: 5px;
+
+.icon {
+  display: block;
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
 }
-.rankInfo{
-    display: flex;
-    gap: 3px;
-    justify-content: center;
-    flex-direction: column;
+
+.rankInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 0.85rem;
+  color: var(--ls-text-muted);
 }
-.rankName{
-    font-size: 1.1rem;
-    color: var(--ls-text);
+
+.rankName {
+  margin-bottom: 4px;
+  font-family: var(--ls-font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ls-accent-text);
+}
+
+.rankInfo p:last-child {
+  font-weight: 600;
+  color: var(--ls-text);
 }

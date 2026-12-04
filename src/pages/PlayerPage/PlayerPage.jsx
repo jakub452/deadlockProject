@@ -12,16 +12,13 @@ const PlayerPage = ({ assets }) => {
   const { id } = useParams()
   const { player, isLoading, error } = usePlayer(id, assets)
 
-
   if (error) return (
     <div>Error has occurred: {error}</div>
   )
   if (isLoading) return (
     <Loading />
   )
-
-
-
+  
   return (
     <div className={styles.container}>
       <title>{`${player.profile.name} - Lockstats | Player Profile`}</title>
